@@ -319,9 +319,42 @@ footer {
         max-height: 600px;
     }
 
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .logo-img {
+        height: 30px;
+    }
+
     .nav-links {
-        display: none;
-        /* Mobile menu to be implemented if needed */
+        display: flex;
+        width: 100%;
+        overflow-x: auto;
+        gap: 1rem;
+        padding-bottom: 0.5rem;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        height: 2px;
+    }
+
+    .nav-links::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-links::-webkit-scrollbar-thumb {
+        background: var(--primary-color);
+        border-radius: 4px;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+        padding: 0.2rem 0;
     }
 
     /* Adjust calculator for mobile */
