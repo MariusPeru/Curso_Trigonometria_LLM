@@ -284,17 +284,64 @@ footer {
 
 /* Responsive */
 @media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+
     .gradient-text {
         font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.8rem;
     }
 
     .lab-container {
         flex-direction: column;
     }
 
+    .reverse-layout {
+        flex-direction: column;
+    }
+
+    .canvas-wrapper {
+        min-height: 300px;
+    }
+
+    /* Adjust iframe height for mobile to fit better */
+    iframe {
+        height: 60vh !important;
+        min-height: 400px;
+        max-height: 600px;
+    }
+
     .nav-links {
         display: none;
         /* Mobile menu to be implemented if needed */
+    }
+
+    /* Adjust calculator for mobile */
+    .calculator {
+        width: 90%;
+        right: 5%;
+        left: 5%;
+        bottom: 5rem;
+    }
+
+    .fab-calculator {
+        bottom: 1rem;
+        right: 1rem;
+        padding: 0.6rem 1.2rem;
+        font-size: 1rem;
+    }
+
+    .fab-text {
+        display: none;
+        /* Hide text on mobile to save space */
     }
 }
 
@@ -362,6 +409,12 @@ footer {
     padding: 1rem;
     border-radius: 12px;
     display: inline-block;
+    max-width: 100%;
+}
+
+.visual-clue img {
+    max-width: 100%;
+    height: auto;
 }
 
 .options-grid {
@@ -444,6 +497,7 @@ footer {
 
 .hub-logo {
     width: 280px;
+    max-width: 80%;
     margin-bottom: 2rem;
     filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.5));
     animation: float 6s ease-in-out infinite;
@@ -513,6 +567,7 @@ footer {
     display: flex;
     gap: 1rem;
     margin-top: 1rem;
+    flex-wrap: wrap;
 }
 
 .btn-option {
@@ -524,6 +579,7 @@ footer {
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s;
+    min-width: 120px;
 }
 
 .btn-option:hover {
@@ -663,6 +719,7 @@ footer {
 .calc-btn.zero {
     grid-column: span 2;
 }
+
 
 .sessions-grid {
     display: grid;
