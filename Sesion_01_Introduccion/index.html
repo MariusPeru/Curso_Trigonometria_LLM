@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midiendo lo Imposible | Trigonometría Interactiva</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Navbar (Initially hidden or simplified for Hub) -->
+        <nav class="navbar" id="main-navbar" style="display: none;">
+            <a href="#" class="nav-link" data-target="course-hub" onclick="goToHub()"><img src="Logo.png"
+                    alt="Trig.Dynamics" class="logo-img"></a>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link" data-target="session1-intro">Misión</a></li>
+                <li><a href="#" class="nav-link" data-target="lab-mirror">Espejos</a></li>
+                <li><a href="#" class="nav-link" data-target="lab-shadow">Sombras</a></li>
+                <li><a href="#" class="nav-link" data-target="lab-geogebra">Gráfico</a></li>
+                <li><a href="#" class="nav-link" data-target="challenge">Desafío</a></li>
+                <li><a href="#" class="nav-link" data-target="theory">Teoría</a></li>
+                <li><a href="#" class="btn-primary" onclick="goToHub()"
+                        style="padding: 0.5rem 1rem; font-size: 0.9rem;">Volver al Menú</a></li>
+            </ul>
+        </nav>
+
+        <!-- Course Hub (Main Menu) -->
+        <section id="course-hub" class="active-section">
+            <div class="hub-header">
+                <img src="Logo.png" alt="Trig.Dynamics" class="hub-logo">
+                <h1>Tu Viaje Matemático</h1>
+                <p>Completa los desafíos para desbloquear nuevos conocimientos.</p>
+            </div>
+
+            <div class="sessions-grid">
+                <!-- Session 1 Card -->
+                <div class="session-card unlocked" onclick="startSession(1)">
+                    <div class="card-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+                    <div class="card-content">
+                        <h3>Sesión 1: Midiendo lo Imposible</h3>
+                        <p>Aprende a medir alturas inalcanzables usando sombras y espejos.</p>
+                        <span class="status-badge">Disponible</span>
+                    </div>
+                </div>
+
+                <!-- Session 2 Card (Locked) -->
+                <div class="session-card locked" id="session-2-card" onclick="startSession(2)">
+                    <div class="card-icon"><i class="fa-solid fa-lock"></i></div>
+                    <div class="card-content">
+                        <h3>Sesión 2: Próximamente</h3>
+                        <p>Completa el "Desafío del Francotirador" para desbloquear.</p>
+                        <span class="status-badge">Bloqueado</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Section -->
+        <!-- Hero Section -->
+        <section id="session1-intro" class="hero-section">
+            <div class="hero-content">
+                <h1 class="gradient-text">Midiendo lo Imposible</h1>
+                <p class="subtitle">¿Cómo medirías un gigante sin escalarlo?</p>
+                <a href="#" class="btn-primary nav-link" data-target="mission">Aceptar el Reto <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-visual">
+                <!-- Abstract geometric animation or placeholder -->
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section id="mission" class="content-section">
+            <div class="glass-card">
+                <h2><i class="fa-solid fa-bullseye"></i> Tu Misión</h2>
+                <p>
+                    Imagina que estás parado frente a una <strong>pared</strong>, un <strong>poste</strong>, un
+                    <strong>árbol</strong>, entre otros.
+                    Tu misión: descubrir su altura exacta. Pero hay un problema: no tienes una escalera, no puedes
+                    trepar la
+                    pared, ni el árbol, no hay forma de subir.
+                    <br><br>
+                    <strong>¿Te rindes? Jamás.</strong>
+                    <br><br>
+                    Hace más de 2000 años, en las arenas de Egipto, un matemático llamado <strong>Tales de
+                        Mileto</strong> se
+                    enfrentó a un reto mayor: medir la Gran Pirámide sin tocarla. No usó magia, ni drones, ni láseres.
+                    Usó tres cosas que tú tienes ahora mismo: <strong>el Sol, su ingenio y la Geometría</strong>.
+                    <br><br>
+                    Hoy, tú heredas ese conocimiento. Convertirás el suelo en tu pizarra y la luz en tu regla.
+                    Prepárate para medir lo inalcanzable.
+                    <br><br>
+                    <strong>Ingresa a tu laboratorio para empezar:</strong>
+                </p>
+
+                <div class="mission-actions">
+                    <a href="#" class="btn-primary nav-link" data-target="lab-mirror">
+                        <i class="fa-solid fa-clone"></i> Espejos
+                    </a>
+                    <a href="#" class="btn-primary nav-link" data-target="lab-shadow">
+                        <i class="fa-solid fa-cloud-sun"></i> Sombras
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lab 1: Mirror Method -->
+        <section id="lab-mirror" class="lab-section">
+            <div class="section-header">
+                <h2>Laboratorio 1: El Método del Espejo</h2>
+                <p>Usa la reflexión para crear triángulos semejantes.</p>
+                <div class="mission-actions" style="margin-top: 1rem;">
+                    <a href="#" class="btn-primary nav-link" data-target="lab-mirror"
+                        style="opacity: 0.8; border: 2px solid white;">
+                        <i class="fa-solid fa-clone"></i> Espejos
+                    </a>
+                    <a href="#" class="btn-primary nav-link" data-target="lab-shadow">
+                        <i class="fa-solid fa-cloud-sun"></i> Sombras
+                    </a>
+                </div>
+            </div>
+
+            <div class="glass-card instructions-card">
+                <h3><i class="fa-solid fa-list-check"></i> Pasos del Experimento</h3>
+                <ol>
+                    <li>Coloca un espejo en el suelo a una distancia del edificio (<strong>s'</strong>).</li>
+                    <li>Camina hacia atrás hasta ver la cima del edificio reflejada en el centro del espejo.</li>
+                    <li>Mide la distancia desde tus pies al espejo (<strong>s</strong>).</li>
+                    <li>Mide la altura de tus ojos (<strong>h'</strong>).</li>
+                    <li>¡Usa la fórmula para hallar la altura del edificio!</li>
+                </ol>
+            </div>
+
+            <div class="lab-container">
+                <div class="canvas-wrapper">
+                    <canvas id="mirrorCanvas"></canvas>
+                    <div class="overlay-ui">
+                        <div class="stat-box">
+                            <span class="label">Altura Calc. (h):</span>
+                            <span class="value" id="mirrorResult">-- m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-panel glass-card">
+                    <h3>Panel de Control</h3>
+                    <div class="control-group">
+                        <label for="observerDist">Distancia Observador-Espejo (s): <span
+                                id="val-obs-dist">2</span>m</label>
+                        <input type="range" id="observerDist" min="0.5" max="5" step="0.1" value="2">
+                    </div>
+                    <div class="control-group">
+                        <label for="mirrorDist">Distancia Espejo-Edificio (s'): <span
+                                id="val-mirror-dist">10</span>m</label>
+                        <input type="range" id="mirrorDist" min="5" max="20" step="0.5" value="10">
+                    </div>
+                    <div class="control-group">
+                        <label for="observerHeight">Altura Ojos (h'): <span id="val-obs-height">1.60</span>m</label>
+                        <input type="number" id="observerHeight" value="1.60" step="0.01" min="1.00" max="2.20">
+                    </div>
+
+                    <div class="formula-display">
+                        $$ h = \frac{h' \cdot s'}{s} $$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lab 2: Shadow Method -->
+        <section id="lab-shadow" class="lab-section">
+            <div class="section-header">
+                <h2>Laboratorio 2: El Método de las Sombras</h2>
+                <p>Usa el Sol como tu herramienta de medición masiva.</p>
+                <div class="mission-actions" style="margin-top: 1rem;">
+                    <a href="#" class="btn-primary nav-link" data-target="lab-mirror">
+                        <i class="fa-solid fa-clone"></i> Espejos
+                    </a>
+                    <a href="#" class="btn-primary nav-link" data-target="lab-shadow"
+                        style="opacity: 0.8; border: 2px solid white;">
+                        <i class="fa-solid fa-cloud-sun"></i> Sombras
+                    </a>
+                </div>
+            </div>
+
+            <div class="glass-card instructions-card">
+                <h3><i class="fa-solid fa-cloud-sun"></i> Pasos del Experimento</h3>
+                <ol>
+                    <li>Clava un poste (objeto de referencia) de altura conocida (<strong>h</strong>) en el suelo.</li>
+                    <li>Mide la longitud de la sombra del poste (<strong>s</strong>).</li>
+                    <li>Mide la longitud de la sombra del edificio (<strong>S</strong>).</li>
+                    <li>Como los rayos del sol son paralelos, los triángulos son semejantes.</li>
+                    <li>¡Calcula la altura del edificio (<strong>H</strong>)!</li>
+                </ol>
+            </div>
+
+            <div class="lab-container reverse-layout">
+                <div class="canvas-wrapper">
+                    <canvas id="shadowCanvas"></canvas>
+                    <div class="overlay-ui">
+                        <div class="stat-box">
+                            <span class="label">Altura Edificio (H):</span>
+                            <span class="value" id="shadowResult">-- m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-panel glass-card">
+                    <h3>Panel de Control Solar</h3>
+                    <div class="control-group">
+                        <label for="sunAngle">Ángulo del Sol: <span id="val-sun-angle">45</span>°</label>
+                        <input type="range" id="sunAngle" min="10" max="80" step="1" value="45">
+                    </div>
+                    <!-- Reference Object Controls -->
+                    <div class="control-group">
+                        <label>Objeto de Referencia (Poste)</label>
+                        <div class="input-row">
+                            <label>Altura (h): <input type="number" id="refHeight" value="2" step="0.1"
+                                    style="width: 60px;"> m</label>
+                        </div>
+                    </div>
+
+                    <div class="data-readout">
+                        <p>Sombra Poste (s): <strong id="val-shadow-ref">--</strong> m</p>
+                        <p>Sombra Edificio (S): <strong id="val-shadow-build">--</strong> m</p>
+                    </div>
+
+                    <div class="formula-display">
+                        $$ \frac{H}{S} = \frac{h}{s} \rightarrow H = \frac{h \cdot S}{s} $$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lab 3: Interactive Graph (GeoGebra) -->
+        <section id="lab-geogebra" class="lab-section">
+            <div class="section-header">
+                <h2>Triángulos Semejantes: El Secreto de las Razones Constantes</h2>
+                <p>Explora la relación entre el ángulo y los lados del triángulo rectángulo.</p>
+            </div>
+
+            <div class="lab-container">
+                <div class="canvas-wrapper" style="background: transparent;">
+                    <!-- Frame for Steps 1 & 2: TrianguloRecto (qncrrzag) -->
+                    <iframe id="ggb-frame-1" scrolling="no" title="TrianguloRecto"
+                        src="https://www.geogebra.org/material/iframe/id/qncrrzag/width/1707/height/781/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false"
+                        style="width: 100%; height: 600px; border: 0px; display: block;"></iframe>
+
+                    <!-- Frame for Step 3 & 4: Tangente (kvjx6qzr) -->
+                    <iframe id="ggb-frame-2" class="hidden" scrolling="no" title="Tangente"
+                        src="https://www.geogebra.org/material/iframe/id/kvjx6qzr/width/1707/height/781/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false"
+                        style="width: 100%; height: 600px; border: 0px; display: none;"></iframe>
+
+                    <!-- Frame for Step 5: SenoTan60 (fnjxu7t5) -->
+                    <iframe id="ggb-frame-3" class="hidden" scrolling="no" title="SenoTan60"
+                        src="https://www.geogebra.org/material/iframe/id/fnjxu7t5/width/1707/height/781/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false"
+                        style="width: 100%; height: 600px; border: 0px; display: none;"></iframe>
+                </div>
+
+                <div class="controls-panel glass-card custom-wizard">
+                    <div id="ggb-step-1" class="wizard-step active-step">
+                        <h3><i class="fa-solid fa-hand-pointer"></i> Paso 1: Acción</h3>
+                        <p><strong>Instrucciones:</strong> Este triángulo conserva siempre su forma (ángulos de 30°, 60°
+                            y 90°), pero tú tienes el control de su escala.</p>
+                        <ul class="instruction-list">
+                            <li>Arrastra los puntos <strong>A</strong> o <strong>B</strong> para estirar o encoger el
+                                triángulo.</li>
+                            <li>Observa cómo las medidas en cm aumentan o disminuyen.</li>
+                        </ul>
+                        <button class="btn-primary full-width" onclick="nextGgbStep(2)">Ya los moví, llevarme al
+                            siguiente paso <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+
+                    <div id="ggb-step-2" class="wizard-step">
+                        <h3><i class="fa-solid fa-eye"></i> Paso 2: Observación</h3>
+                        <p>Fíjate en las etiquetas de los lados (Catetos e Hipotenusa). Verás que cuando el triángulo
+                            crece, los números cambian rápidamente.</p>
+                        <p><strong>Pregunta:</strong> ¿Cambió la forma del triángulo (sus ángulos) al mover los puntos?
+                        </p>
+                        <div class="binary-choice">
+                            <button class="btn-option" onclick="feedbackGgb(2, false)">Sí, se deformó</button>
+                            <button class="btn-option" onclick="nextGgbStep(3)">No, solo cambió el tamaño</button>
+                        </div>
+                        <p id="ggb-msg-2" class="feedback-msg"></p>
+                    </div>
+
+                    <div id="ggb-step-3" class="wizard-step">
+                        <h3><i class="fa-solid fa-fire"></i> Paso 3: La Prueba de Fuego</h3>
+                        <p>Mira la <strong>"Caja de Cálculos"</strong>. Aunque los lados cambien, observa estas dos
+                            divisiones:</p>
+
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <div class="formula-box" style="flex: 1; min-width: 120px;">
+                                <small style="color: var(--primary-color); font-weight: bold;">SENO 30°</small>
+                                <div style="margin: 5px 0;">
+                                    $$ \sin(30^\circ) = \frac{\text{CatetoOpuesto}}{\text{Hipotenusa}} $$
+                                </div>
+                                <div>Resultado: <strong>0.5</strong></div>
+                            </div>
+                            <div class="formula-box" style="flex: 1; min-width: 120px;">
+                                <small style="color: var(--secondary-color); font-weight: bold;">TANGENTE 30°</small>
+                                <div style="margin: 5px 0;">
+                                    $$ \tan(30^\circ) = \frac{\text{CatetoOpuesto}}{\text{CatetoAdyacente}} $$
+                                </div>
+                                <div>Resultado: <strong>0.58</strong></div>
+                            </div>
+                        </div>
+
+                        <p style="margin-top: 1rem;"><strong>¿Estos resultados (0.5 y 0.58) cambian al mover los
+                                puntos?</strong></p>
+                        <div class="binary-choice">
+                            <button class="btn-option" onclick="feedbackGgb(3, false)">Sí, cambian</button>
+                            <button class="btn-option" onclick="finishGgbWizard()">No, son fijos</button>
+                        </div>
+                        <p id="ggb-msg-3" class="feedback-msg"></p>
+                    </div>
+
+                    <div id="ggb-step-4" class="wizard-step">
+                        <h3><i class="fa-solid fa-award"></i> Conclusión: La Ley Fundamental</h3>
+                        <div class="success-box">
+                            <h4>¡Exacto! 🎉</h4>
+                            <p>Acabas de demostrar el secreto:</p>
+                            <p><strong>Las razones trigonométricas no dependen del tamaño del triángulo, sino únicamente
+                                    de la apertura del ángulo.</strong></p>
+                        </div>
+                        <p>Al ser triángulos semejantes, la proporción entre sus lados se mantiene constante.</p>
+                        <div style="display: flex; gap: 10px; margin-top: 1rem;">
+                            <button class="btn-primary full-width" onclick="nextGgbStep(1)"
+                                style="opacity: 0.8; background: rgba(255,255,255,0.1);">Reiniciar <i
+                                    class="fa-solid fa-rotate-left"></i></button>
+                            <button class="btn-primary full-width" onclick="nextGgbStep(5)">Ahora te toca a ti <i
+                                    class="fa-solid fa-play"></i></button>
+                        </div>
+                    </div>
+
+                    <div id="ggb-step-5" class="wizard-step">
+                        <h3><i class="fa-solid fa-calculator"></i> Paso Final: Tu Turno</h3>
+                        <p>Usa el nuevo gráfico para calcular:</p>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label>Seno 60° (aprox 2 decimales):</label>
+                            <input type="number" id="input-sin60" placeholder="0.00" step="0.01"
+                                style="width: 100%; padding: 0.5rem; margin-top: 0.5rem; background: rgba(0,0,0,0.3); border: 1px solid white; color: white;">
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label>Tangente 60° (aprox 2 decimales):</label>
+                            <input type="number" id="input-tan60" placeholder="0.00" step="0.01"
+                                style="width: 100%; padding: 0.5rem; margin-top: 0.5rem; background: rgba(0,0,0,0.3); border: 1px solid white; color: white;">
+                        </div>
+
+                        <button class="btn-primary full-width" onclick="checkGgbChallenge()">Verificar <i
+                                class="fa-solid fa-check"></i></button>
+                        <p id="ggb-msg-5" class="feedback-msg"></p>
+                        <div id="ggb-success-final" class="success-box hidden" style="margin-top: 1rem;">
+                            <h4>¡Excelente! 🎉🏆</h4>
+                            <p>Has dominado el Seno y la Tangente de 60°.</p>
+                            <button class="btn-primary full-width" onclick="nextGgbStep(1)">Reiniciar Experimento <i
+                                    class="fa-solid fa-rotate-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theory / Real World Connection -->
+        <section id="theory" class="content-section">
+            <div class="glass-card">
+                <h2><i class="fa-solid fa-book-open"></i> Cierre de Sesión: El Secreto de los Gigantes</h2>
+
+                <div class="theory-content" style="text-align: left; line-height: 1.7; color: #cbd5e1;">
+                    <h3 style="color: #38bdf8; margin-top: 1.5rem;"><i class="fa-solid fa-link"></i> 1. Conexión con la
+                        Teoría: El Código de la Semejanza</h3>
+                    <p>"Hoy no hicieron magia, hicieron ciencia. ¿Por qué funcionó el truco del espejo? ¿Por qué la
+                        gráfica en GeoGebra no cambiaba aunque el triángulo se hiciera gigante?"</p>
+                    <ul style="list-style: none; padding-left: 1rem; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.8rem;"><strong style="color: #facc15;">El Principio:</strong> La
+                            clave está en la <strong>Semejanza de Triángulos</strong>. Dos triángulos son semejantes si
+                            tienen los mismos ángulos, sin importar su tamaño.</li>
+                        <li style="margin-bottom: 0.8rem;"><strong style="color: #facc15;">La Evidencia:</strong> Al
+                            mirar el espejo, crearon dos triángulos (uno chico con ustedes, uno grande con el edificio)
+                            que compartían el mismo ángulo de reflejo. Al mover el punto en GeoGebra, cambiaron el
+                            tamaño, pero mantuvieron el ángulo de 60°.</li>
+                        <li style="margin-bottom: 0.8rem;"><strong style="color: #facc15;">La Regla de Oro:</strong> En
+                            triángulos semejantes, sus lados son <strong>proporcionales</strong>. Si el edificio es 10
+                            veces más grande que tú, su sombra también será 10 veces más grande que la tuya. La
+                            proporción se mantiene.</li>
+                    </ul>
+
+                    <h3 style="color: #a855f7; margin-top: 2rem;"><i class="fa-solid fa-wand-magic-sparkles"></i> 2. La
+                        "Proporción Mágica" (El Cliffhanger)</h3>
+                    <p>"Hoy desbloquearon dos de las tres llaves maestras del universo geométrico:</p>
+                    <ul style="list-style: none; padding-left: 1rem; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.8rem;">🔑 <strong>La Tangente:</strong> Que conecta lo que subes
+                            (Opuesto) con lo que avanzas (Adyacente). Perfecta para cuando no puedes medir la distancia
+                            inclinada.</li>
+                        <li style="margin-bottom: 0.8rem;">🔑 <strong>El Seno:</strong> Que conecta la altura (Opuesto)
+                            con el camino recorrido (Hipotenusa). Vital para nuestras escaleras y rampas.</li>
+                    </ul>
+
+                    <div
+                        style="background: rgba(168, 85, 247, 0.1); border-left: 4px solid #a855f7; padding: 1rem; margin-top: 1rem; border-radius: 8px;">
+                        <p style="margin-bottom: 0.5rem;">Pero, miren bien su mapa... nos falta una conexión.</p>
+                        <p style="color: #e879f9; font-weight: bold;">¿Qué pasa si queremos saber cuánto debemos
+                            alejarnos en el suelo (Adyacente) basándonos en el largo de la escalera (Hipotenusa), sin
+                            importar la altura?</p>
+                    </div>
+
+
+                    <h3 style="color: #facc15; margin-top: 2rem;"><i class="fa-solid fa-forward"></i> 3. Adelanto para
+                        la próxima clase</h3>
+                    <p>La próxima sesión guardaremos las calculadoras. Entraremos al territorio de la <strong>Geometría
+                            Exacta</strong>.</p>
+                    <p>Descubriremos que existen unos triángulos "VIP", unos triángulos especiales que esconden
+                        proporciones perfectas y que aparecen en todas partes, desde la ingeniería hasta la naturaleza.
+                    </p>
+                    <p>Nos enfrentaremos a los <strong>Triángulos Notables (30°, 45°, 60° y el famoso 37°-53°)</strong>.
+                        Aprenderán que para estos triángulos no necesitan tecnología, solo necesitan conocer sus
+                        secretos para calcular distancias exactas de forma instantánea.</p>
+                    <p>Prepárense para desbloquear los <strong>"atajos" matemáticos que construyeron el mundo</strong>.
+                    </p>
+
+                    <h3 style="color: #4ade80; margin-top: 2rem; margin-bottom: 1rem;"><i
+                            class="fa-solid fa-table-list"></i> Tabla de Poder</h3>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem; min-width: 500px;">
+                            <thead>
+                                <tr style="background: rgba(255,255,255,0.1); color: #38bdf8;">
+                                    <th style="padding: 1rem; text-align: left;">Nombre</th>
+                                    <th style="padding: 1rem; text-align: left;">Código</th>
+                                    <th style="padding: 1rem; text-align: left;">Relación</th>
+                                    <th style="padding: 1rem; text-align: left;">¿Para qué sirve?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 1rem; font-weight: bold; color: #facc15;">Tangente</td>
+                                    <td style="padding: 1rem;">TOA</td>
+                                    <td style="padding: 1rem;">$$ \frac{\text{Opuesto}}{\text{Adyacente}} $$</td>
+                                    <td style="padding: 1rem;">Calcular alturas teniendo la distancia al pie.</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 1rem; font-weight: bold; color: #a855f7;">Seno</td>
+                                    <td style="padding: 1rem;">SOH</td>
+                                    <td style="padding: 1rem;">$$ \frac{\text{Opuesto}}{\text{Hipotenusa}} $$</td>
+                                    <td style="padding: 1rem; opacity: 0.8;">Calcular alturas teniendo la rampa o
+                                        escalera. (Lo que hicimos hoy)</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 1rem; font-weight: bold; color: #4ade80;">Coseno</td>
+                                    <td style="padding: 1rem;">CAH</td>
+                                    <td style="padding: 1rem;">$$ \frac{\text{Adyacente}}{\text{Hipotenusa}} $$</td>
+                                    <td style="padding: 1rem; opacity: 0.8;">Calcular distancias al suelo teniendo la
+                                        rampa.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenge: Trigonometric Sniper -->
+        <section id="challenge" class="content-section">
+            <div class="glass-card">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-crosshairs"></i> El Desafío: Francotirador Trigonométrico</h2>
+                    <p>Objetivo: Aplicar lo aprendido en un contexto real.</p>
+                </div>
+
+                <div class="game-container">
+                    <div class="scenario-box">
+                        <p class="scenario-text">
+                            <i class="fa-solid fa-user-shield"></i> <strong>Escenario:</strong> Eres un bombero. Tu
+                            escalera mide <strong>10 metros</strong>. Para que sea segura, debe apoyarse formando un
+                            ángulo de <strong>60°</strong> con el suelo.
+                            <br>
+                            <strong>Misión:</strong> ¿A qué altura del piso llegará la escalera?
+                        </p>
+                    </div>
+
+                    <!-- Step 1: Modeling -->
+                    <div id="step-1" class="game-step active-step">
+                        <h3>Paso 1: Modelado</h3>
+                        <p>Dibuja el triángulo en tu mente (o en papel). ¿Cómo se ve?</p>
+                        <div class="visual-clue">
+                            <img src="Escalera.jpg" alt="Escalera apoyada en la pared"
+                                style="width: 100%; max-width: 400px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                        </div>
+                        <button class="btn-primary" onclick="nextStep(2)">¡Lo tengo! <i
+                                class="fa-solid fa-check"></i></button>
+                    </div>
+
+                    <!-- Step 2: Identify -->
+                    <div id="step-2" class="game-step">
+                        <h3>Paso 2: Identificar Datos</h3>
+                        <p>¿Qué lados del triángulo tenemos involucrados?</p>
+
+                        <div class="visual-clue"
+                            style="display: flex; gap: 20px; text-align: center; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem;">
+                            <div style="flex: 1; min-width: 250px;">
+                                <p style="font-weight: bold; color: #facc15;">Realidad</p>
+                                <img src="Escalera.jpg" alt="Escalera apoyada en la pared"
+                                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem;">La escalera es la
+                                    <strong>Hipotenusa</strong> (10m)
+                                </p>
+                            </div>
+                            <div style="flex: 1; min-width: 250px;">
+                                <p style="font-weight: bold; color: #38bdf8;">Modelo Matemático</p>
+                                <img src="Triangulo.jpg" alt="Triángulo rectángulo modelo"
+                                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem;">La altura al piso es el <strong>Cateto
+                                        Opuesto</strong> (al ángulo de 60°)</p>
+                            </div>
+                        </div>
+
+                        <div class="options-grid">
+                            <label class="option-card">
+                                <input type="checkbox" id="check-hyp">
+                                <span>Hipotenusa (10m)</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" id="check-opp">
+                                <span>Cateto Opuesto (Altura)</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" id="check-adj">
+                                <span>Cateto Adyacente (Suelo)</span>
+                            </label>
+                        </div>
+                        <button class="btn-primary" onclick="checkStep2()">Confirmar Datos</button>
+                        <p id="msg-step-2" class="feedback-msg"></p>
+                    </div>
+
+                    <!-- Step 3: Choose Weapon -->
+                    <div id="step-3" class="game-step">
+                        <h3>Paso 3: El Protocolo de Decisión (Eligiendo el "Arma")</h3>
+                        <div class="visual-reference" style="text-align: center; margin-bottom: 1.5rem;">
+                            <img src="Triangulo.jpg" alt="Triángulo de referencia"
+                                style="max-width: 250px; width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 2px solid #38bdf8;">
+                        </div>
+
+                        <div class="protocol-content" style="text-align: left; font-size: 0.95rem; line-height: 1.6;">
+                            <p style="margin-bottom: 1rem;">Para no fallar el disparo, no adivines. Analiza la escena
+                                del crimen (el triángulo) siguiendo este protocolo de 3 preguntas:</p>
+
+                            <h4 style="color: #38bdf8; margin-bottom: 0.5rem;"><i class="fa-solid fa-tags"></i> 1.
+                                ¿Quién es quién? (Etiquetado)</h4>
+                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 1rem;">
+                                <li>👀 Mira el ángulo de referencia (<strong>60°</strong>).</li>
+                                <li>📏 La escalera está frente al ángulo recto (90°) y es el lado más largo: Es la
+                                    <strong>Hipotenusa (H)</strong>.
+                                </li>
+                                <li>🧱 La pared está enfrente del ángulo de 60°: Es el <strong>Cateto Opuesto
+                                        (CO)</strong>.</li>
+                                <li>🦶 El suelo toca el ángulo de 60°: Es el <strong>Cateto Adyacente (CA)</strong>.
+                                </li>
+                            </ul>
+
+                            <h4 style="color: #a855f7; margin-bottom: 0.5rem;"><i
+                                    class="fa-solid fa-clipboard-list"></i> 2. ¿Qué tengo y qué quiero? (El Inventario)
+                            </h4>
+                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 1rem;">
+                                <li>✅ <strong>Tengo:</strong> Hipotenusa (10 m).</li>
+                                <li>❓ <strong>Busco:</strong> Cateto Opuesto (Altura de la pared).</li>
+                                <li>❌ <strong>Ignoro:</strong> Cateto Adyacente (Distancia al suelo). Este dato no lo
+                                    tengo ni me lo piden.</li>
+                            </ul>
+
+                            <h4 style="color: #facc15; margin-bottom: 0.5rem;"><i class="fa-solid fa-chess-knight"></i>
+                                3. Selección del Arma (La Estrategia)</h4>
+                            <p style="margin-bottom: 0.5rem;">Revisa tu arsenal de identidades:</p>
+                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 1rem;">
+                                <li style="margin-bottom: 0.5rem;">
+                                    🔴 <strong>¿Uso Tangente?</strong> \( \tan = \frac{\text{Opuesto}}{\text{Adyacente}}
+                                    \)
+                                    <br>
+                                    <em style="color: #94a3b8; font-size: 0.9rem;">Análisis: Busca el Opuesto (¡Bien!),
+                                        pero exige el Adyacente (el suelo). ¡No tenemos el suelo! Descartada.</em>
+                                </li>
+                                <li>
+                                    🟢 <strong>¿Uso Seno?</strong> \( \sin = \frac{\text{Opuesto}}{\text{Hipotenusa}} \)
+                                    <br>
+                                    <em style="color: #94a3b8; font-size: 0.9rem;">Análisis: Busca el Opuesto (lo que
+                                        queremos) y usa la Hipotenusa (lo que tenemos). ¡Tenemos coincidencia!</em>
+                                </li>
+                            </ul>
+
+                            <p
+                                style="text-align: center; font-weight: bold; margin-top: 1rem; color: #4ade80; font-size: 1.1rem;">
+                                Finalmente, ¿cuál vas a usar?</p>
+                        </div>
+
+                        <div class="weapon-choices"
+                            style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem;">
+                            <button class="btn-weapon" onclick="checkWeapon('SOH')">Sen</button>
+                            <button class="btn-weapon" onclick="checkWeapon('TOA')">Tan</button>
+                        </div>
+                        <p id="msg-step-3" class="feedback-msg"></p>
+                    </div>
+
+                    <!-- Step 4: Calculate -->
+                    <div id="step-4" class="game-step">
+                        <h3>Paso 4: El Disparo Final</h3>
+                        <p>Calcula: $$ \sin(60^\circ) = \frac{h}{10} \rightarrow h = 10 \cdot \sin(60^\circ) $$</p>
+                        <p class="hint">Nota: \(\sin(60^\circ) \approx 0.866\)</p>
+                        <div class="input-group">
+                            <input type="number" id="final-answer" placeholder="Tu respuesta..." step="0.01">
+                            <button class="btn-primary" onclick="checkFinalAnswer()">Fuego <i
+                                    class="fa-solid fa-person-rifle"></i></button>
+                        </div>
+                        <div id="final-success" class="success-message hidden">
+                            <h4>¡Misión Cumplida! 🏆</h4>
+                            <p>La escalera llega a <strong>8.66 metros</strong>. ¡Has salvado el día usando matemáticas!
+                            </p>
+                        </div>
+                        <p id="msg-step-4" class="feedback-msg"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Floating Calculator -->
+    <div id="calculator" class="calculator glass-card hidden">
+        <div class="calc-header">
+            <span>Calculadora</span>
+            <button onclick="toggleCalculator()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="calc-display" id="calc-display">0</div>
+        <div class="calc-keys">
+            <button class="calc-btn operator" onclick="clearCalc()">C</button>
+            <button class="calc-btn operator" onclick="appendCalc('/')">/</button>
+            <button class="calc-btn operator" onclick="appendCalc('*')">×</button>
+            <button class="calc-btn operator" onclick="deleteCalcChar()">⌫</button>
+
+            <button class="calc-btn" onclick="appendCalc('7')">7</button>
+            <button class="calc-btn" onclick="appendCalc('8')">8</button>
+            <button class="calc-btn" onclick="appendCalc('9')">9</button>
+            <button class="calc-btn operator" onclick="appendCalc('-')">-</button>
+
+            <button class="calc-btn" onclick="appendCalc('4')">4</button>
+            <button class="calc-btn" onclick="appendCalc('5')">5</button>
+            <button class="calc-btn" onclick="appendCalc('6')">6</button>
+            <button class="calc-btn operator" onclick="appendCalc('+')">+</button>
+
+            <button class="calc-btn" onclick="appendCalc('1')">1</button>
+            <button class="calc-btn" onclick="appendCalc('2')">2</button>
+            <button class="calc-btn" onclick="appendCalc('3')">3</button>
+            <button class="calc-btn equals" onclick="calculate()">=</button>
+
+            <button class="calc-btn zero" onclick="appendCalc('0')">0</button>
+            <button class="calc-btn" onclick="appendCalc('.')">.</button>
+        </div>
+    </div>
+
+    <!-- Toggle Button -->
+    <button class="fab-calculator" onclick="toggleCalculator()">
+        <i class="fa-solid fa-calculator"></i>
+        <span class="fab-text">Tu Calculadora</span>
+    </button>
+
+    <!-- MathJax for nice formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
